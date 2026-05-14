@@ -1,0 +1,67 @@
+.carrito {
+    width: 300px;
+    background: #ffffff;
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    font-family: Arial, sans-serif;
+  }
+  
+  .carrito h2 {
+    font-size: 18px;
+    margin-bottom: 10px;
+  }
+  
+  .item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f7f7f7;
+    padding: 10px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+  }
+  
+  .nombre {
+    margin: 0;
+    font-weight: bold;
+  }
+  
+  .precio {
+    margin: 0;
+    color: #666;
+    font-size: 14px;
+  }
+  
+  .eliminar {
+    background: red;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 25px;
+    height: 25px;
+    cursor: pointer;
+  }
+  
+  .total {
+    margin-top: 10px;
+    font-size: 16px;
+  }
+  
+  .comprar {
+    width: 100%;
+    margin-top: 10px;
+    padding: 10px;
+    background: black;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  .footer {
+    text-align: center;
+    padding: 15px;
+    background: #111;
+    color: white;
+    margin-top: 20px;
+  }

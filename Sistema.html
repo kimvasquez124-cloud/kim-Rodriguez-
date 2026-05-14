@@ -1,0 +1,541 @@
+<html >
+<head>
+    <link rel="icon" type="image/x-icon" href="img/logotipo.jpg">
+    <link rel="stylesheet" href="styles.css">
+    <title>Tienda Online</title>
+</head>
+
+<script>
+    let carrito = [];
+     function agregarCarrito(nombre, precio) {
+        carrito.push({nombre, precio: parseFloat (precio)});
+        actualizarCarrito();
+    }
+    function actualizarCarrito() {
+        let lista = "...";
+        let total = 0;
+        carrito.forEach((item, index)=> {
+            lista+=
+            total+=item.precio;
+        });
+
+        if (carrito.length === 0) {
+            lista = "Tu carrito esta vacio";
+        } else {
+            carrito.forEach((item, index) => {
+                lista += `
+    
+  <div class="item">
+    <div>
+      <p class="nombre">${item.nombre}</p>
+      <p class="precio">Q${item.precio}</p>
+    </div>
+    <button class="eliminar" onclick="eliminarProducto(${index})">✖️</button>
+  </div>
+`;
+            });
+        }
+    
+        document.getElementById("carrito").innerHTML = lista;
+        document.getElementById("contador").innerText = carrito.length;
+        document.getElementById("total").innerText = "Total: Q" + total.toFixed(2);
+    }
+    
+    function eliminarProducto(index) {
+        carrito.splice(index, 1);
+        actualizarCarrito();
+    }
+    </script>
+
+<body style="background-image: url(img/fondo.jpg);
+background-position: center;
+background-repeat: no-repeat;
+background-size: cover;
+background-attachment: fixed">
+
+
+<center>
+<image src="img/logotipo.jpg" width="150" ><br>
+    <h1>BOUTIQUE KV</h1>
+</center>
+        <div class="carrito">
+            <h2>🛒 Carrito (<span id="contador">0</span>)</h2>
+            <div id="carrito"></div>
+            <p id="total"></p>
+        </div>
+<center>
+    <table align="center" border="1" width="90" cellpadding="15" cellspacing="9">
+        <tr>
+            <td bgcolor="white">
+                <center>
+                <img src="img/blusa1.jpg"  width="150"><br><br>
+                <b>Blusa con escote</b><br>
+                Talla: S <br><br>
+                Precio: Q150.99 <br><br>
+                <button onclick="agregarCarrito('blusa1',150.99)">
+                    Agregar al carrito
+                    </button>
+            </center>
+            </td>
+            <td bgcolor="white">
+                <center>
+                <img src="img/blusa2.jpg" width="150"><br><br>
+                <b>Camisa </b><br>
+                Talla: XS  <br><br>
+                Precio: Q69.99 <br><br>
+                <button onclick="agregarCarrito('blusa2',69.99)">
+                    Agregar al carrito
+                    </button>
+            </center>
+            </td>
+            <td bgcolor="white">
+                <center>
+                <img src="img/blusa3.jpg" width="150" ><br><br>
+                <b>Blusa</b><br>
+                Talla: M  <br><br>
+                Precio: Q75.00 <br><br>
+                 <button onclick="agregarCarrito('blusa3', 75)">
+                    Agregar al carrito
+                    </button>
+            </center>
+            </td>
+            <td bgcolor="white">
+                <center>
+                <img src="img/blusa4.jpg" width="140" ><br><br>
+                <b>Blusita</b><br>
+                Talla: S <br><br>
+                Precio: Q120.00 <br><br>
+                <button onclick="agregarCarrito('blusa4', 120)">
+                    Agregar al carrito
+                    </button>
+            </center>
+            </td>
+            <td bgcolor="white">
+                <center>
+                <img src="img/blusa5.jpg" width="150" ><br><br>
+                <b>Blusa</b><br>
+                Talla: L  <br><br>
+                Precio: Q235.00 <br><br>
+                <button onclick="agregarCarrito('blusa5', 235)">
+                    Agregar al carrito
+                    </button>
+            </center>
+            </td>
+        </tr>
+
+        <tr>
+            <td bgcolor="white">
+                <center>
+                <img src="img/blusa6.jpg" width="150"><br>
+                <b>Blusa</b><br>
+                Talla: XS <br><br>
+                Precio: Q290.00 <br><br>
+                <button onclick="agregarCarrito('blusa6', 290)">
+                    Agregar al carrito
+                    </button>
+            </center>
+            </td>
+            <td bgcolor="white">
+                <center>
+                <img src="img/blusa7.jpg" width="100"><br><br>
+                <b>blusa</b><br>
+                Talla: S  <br><br>
+                Precio: Q139.99 <br><br>
+                <button onclick="agregarCarrito('blusa7', 139.99)">
+                    Agregar al carrito
+                    </button>
+            </center>
+            </td>
+            <td bgcolor="white">
+                <center>
+                <img src="img/blusa8.jpg" width="100" ><br><br>
+                <b>blusa</b><br>
+                Talla: M  <br><br>
+                Precio: Q235.00 <br><br>
+                <button onclick="agregarCarrito('blusa8', 235)">
+                    Agregar al carrito
+                    </button>
+            </center>
+            </td>  
+            <td bgcolor="white">
+                <center>
+                <img src="img/blusa9.jpg" width="150" ><br><br>
+                <b>blusa con medio escote</b><br>
+                Talla: XS  <br><br>
+                Precio: Q200.00 <br><br>
+                <button onclick="agregarCarrito('blusa9', 200)">
+                    Agregar al carrito
+                    </button>
+            </center>
+            </td>
+            <td bgcolor="white">
+                <center>
+                <img src="img/vestido2.jpg" width="100" ><br><br>
+                <b>vestido estilo princesa</b><br>
+                Talla: XS  <br><br>
+                Precio: Q230.00 <br><br>
+                <button onclick="agregarCarrito('vestido2', 230)">
+                    Agregar al carrito
+                    </button>
+            </center>
+            </td>
+        </tr>
+
+        <tr>
+            <td bgcolor="white">
+                <center>
+                <img src="img/vestido1.jpg"  width="100"><br><br>
+                <b>vestido corto</b><br>
+                Talla: S  <br><br>
+                Precio: Q200.00 <br><br>
+                <button onclick="agregarCarrito('vestido1', 200)">
+                    Agregar al carrito
+                    </button>
+            </center>
+            </td>
+            <td bgcolor="white">
+                <center>
+                <img src="img/vestido3.jpg" width="100"><br><br>
+                <b>vestido</b><br>
+                Talla: XS  <br><br>
+                Precio: Q199.99 <br><br>
+                <button onclick="agregarCarrito('vestido3', 199.99)">
+                    Agregar al carrito
+                    </button>
+            </center>
+            </td>
+            <td bgcolor="white">
+                <center>
+                <img src="img/vestido4.jpg" width="100" ><br><br>
+                <b>vestido</b><br>
+                Talla: S  <br><br>
+                Precio: Q460.00 <br><br>
+                <button onclick="agregarCarrito('vestido4', 460)">
+                    Agregar al carrito
+                    </button>
+            </center>
+            </td>  
+            <td bgcolor="white">
+                <center>
+                <img src="img/vestido5.jpg" width="100" ><br><br>
+                <b>vestido con medio escote</b><br>
+                Talla: XS  <br><br>
+                Precio: Q390.00 <br><br>
+                <button onclick="agregarCarrito('vestido5', 390)">
+                    Agregar al carrito
+                    </button>
+            </center>
+            </td>
+            <td bgcolor="white">
+                <center>
+                <img src="img/vestido6.jpg" width="100" ><br><br>
+                <b>vestido</b><br>
+                Talla: L  <br><br>
+                Precio: Q250.00 <br><br>
+                <button onclick="agregarCarrito('vestido6', 890)">
+                    Agregar al carrito
+                    </button>
+            </center>
+            </td>
+        </tr>
+
+        <td bgcolor="white">
+            <center>
+            <img src="img/vestido7.jpg"  width="100"><br><br>
+            <b>vestido</b><br>
+            Talla: M <br><br>
+            Precio: Q300.00 <br><br>
+            <button onclick="agregarCarrito('vestido7', 300)">
+                Agregar al carrito
+                </button>
+        </center>
+        </td>
+
+        <td bgcolor="white">
+            <center>
+            <img src="img/vestido8.jpg" width="90"><br><br>
+            <b>vestido</b><br>
+            Talla: XS  <br><br>
+            Precio: Q249.99 <br><br>
+            <button onclick="agregarCarrito('vestido8', 249.99)">
+                Agregar al carrito
+                </button>
+        </center>
+        </td>
+
+        <td bgcolor="white">
+            <center>
+            <img src="img/falda1.jpg" width="100" ><br><br>
+            <b>falda corta</b><br>
+            Talla: S  <br><br>
+            Precio: Q225.00 <br><br>
+            <button onclick="agregarCarrito('falda1', 225)">
+                Agregar al carrito
+                </button>
+        </center>
+        </td> 
+        <td bgcolor="white">
+            <center>
+            <img src="img/falda2.jpg" width="100" ><br><br>
+            <b>falda con revuelo</b><br>
+            Talla: XS  <br><br>
+            Precio: Q230.00 <br><br>
+            <button onclick="agregarCarrito('falda2', 230)">
+                Agregar al carrito
+                </button>
+        </center>
+        </td>
+        <td bgcolor="white">
+            <center>
+            <img src="img/falda3.jpg" width="100" ><br><br>
+            <b>falda larga de satin</b><br>
+            Talla: XS  <br><br>
+            Precio: Q370.00 <br><br>
+            <button onclick="agregarCarrito('falda3', 370)">
+                Agregar al carrito
+                </button>
+        </center>
+        </td>
+    </tr>
+
+    <td bgcolor="white">
+        <center>
+        <img src="img/falda4.jpg"  width="100"><br><br>
+        <b>falda </b><br>
+        Talla: XS  <br><br>
+        Precio: Q350.00 <br><br>
+        <button onclick="agregarCarrito('falda4', 350)">
+            Agregar al carrito
+            </button>
+    </center>
+    </td>
+    <td bgcolor="white">
+        <center>
+        <img src="img/falda5.jpg" width="90"><br><br>
+        <b> falda larga con revuelo</b><br>
+        Talla: S  <br><br>
+        Precio: Q190.00 <br><br>
+        <button onclick="agregarCarrito('falda 5', 190)">
+            Agregar al carrito
+            </button>
+    </center>
+    </td>
+    <td bgcolor="white">
+        <center>
+        <img src="img/falda6.jpg" width="80" ><br><br>
+        <b>falda corta</b><br>
+        Talla: M  <br><br>
+        Precio: Q225.00 <br><br>
+        <button onclick="agregarCarrito('falda6', 225)">
+            Agregar al carrito
+            </button>
+    </center>
+    </td>
+    <td bgcolor="white">
+        <center>
+        <img src="img/falda7.jpg" width="100" ><br><br>
+        <b>falda corta</b><br>
+        Talla: S  <br><br>
+        Precio: Q235.00 <br><br>
+        <button onclick="agregarCarrito('falda7', 235)">
+            Agregar al carrito
+            </button>
+    </center>
+    </td>
+    <td bgcolor="white">
+        <center>
+        <img src="img/falda8.jpg" width="100" ><br><br>
+        <b>set de faldas tipo sirena</b><br>
+        Talla: XS  <br><br>
+        Precio: Q330.00 <br><br>
+        <button onclick="agregarCarrito('falda8', 330)">
+            Agregar al carrito
+            </button>
+    </center>
+    </td>
+</tr>
+
+<td bgcolor="white">
+    <center>
+    <img src="img/conjunto1.jpg"  width="80"><br><br>
+    <b>set de falda y blusa</b><br>
+    Talla: XS  <br><br>
+    Precio: Q380.00 <br><br>
+    <button onclick="agregarCarrito('conjunto1', 380)">
+        Agregar al carrito
+        </button>
+</center>
+</td>
+<td bgcolor="white">
+    <center>
+    <img src="img/conjunto2.jpg" width="90"><br><br>
+    <b>conjunto de blusa y falda</b><br>
+    Talla: S  <br><br>
+    Precio: Q450.00 <br><br>
+    <button onclick="agregarCarrito('conjunto2', 450)">
+        Agregar al carrito
+        </button>
+</center>
+</td>
+<td bgcolor="white">
+    <center>
+    <img src="img/conjunto3.jpg" width="100" ><br><br>
+    <b>set de falda y blusa</b><br>
+    Talla: M  <br><br>
+    Precio: Q355.00 <br><br>
+    <button onclick="agregarCarrito('conjunto3', 355)">
+        Agregar al carrito
+        </button>
+</center>
+</td>
+<td bgcolor="white">
+    <center>
+    <img src="img/conjunto4.jpg" width="100" ><br><br>
+    <b>conjunto de blusa y falda</b><br>
+    Talla: XS  <br><br>
+    Precio: Q230.00 <br><br>
+    <button onclick="agregarCarrito('conjunto4', 230)">
+        Agregar al carrito
+        </button>
+</center>
+</td>
+<td bgcolor="white">
+    <center>
+    <img src="img/conjunto5.jpg" width="100" ><br><br>
+    <b>conjunto de blusa y falda</b><br>
+    Talla: S  <br><br>
+    Precio: Q330.00 <br><br>
+    <button onclick="agregarCarrito('conjunto5', 330)">
+        Agregar al carrito
+        </button>
+</center>
+</td>
+</tr>
+
+<td bgcolor="white">
+    <center>
+    <img src="img/conjunto6.jpg"  width="100"><br><br>
+    <b>conjunto de falda y blusa</b><br>
+    Talla: XS  <br><br>
+    Precio: Q345.00 <br><br>
+    <button onclick="agregarCarrito('conjunto6', 345)">
+        Agregar al carrito
+        </button>
+</center>
+</td>
+<td bgcolor="white">
+    <center>
+    <img src="img/conjunto7.jpg" width="90"><br><br>
+    <b>conjunto de falda y blusa </b><br>
+    Talla: XS  <br><br>
+    Precio: Q339.00 <br><br>
+    <button onclick="agregarCarrito('conjunto7', 339)">
+        Agregar al carrito
+        </button>
+</center>
+</td>
+<td bgcolor="white">
+    <center>
+    <img src="img/conjunto8.jpg" width="100" ><br><br>
+    <b>set de falda y blusa</b><br>
+    Talla: XS  <br><br>
+    Precio: Q265.00 <br><br>
+    <button onclick="agregarCarrito('conjunto8', 265)">
+        Agregar al carrito
+        </button>
+</center>
+</td>
+<td bgcolor="white">
+    <center>
+    <img src="img/conjunto9.jpg" width="100" ><br><br>
+    <b>set de falda y blusa</b><br>
+    Talla: S  <br><br>
+    Precio: Q430.00 <br><br>
+    <button onclick="agregarCarrito('conjunto9', 430)">
+        Agregar al carrito
+        </button>
+</center>
+</td>
+<td bgcolor="white">
+    <center>
+    <img src="img/pantalon1.jpg" width="100" ><br><br>
+    <b>pantalon ancho</b><br>
+    Talla: S  <br><br>
+    Precio: Q320.00 <br><br>
+    <button onclick="agregarCarrito('pantalon1', 320)">
+        Agregar al carrito
+        </button>
+</center>
+</td>
+</tr>
+
+<td bgcolor="white">
+    <center>
+    <img src="img/pamtalon2.jpg"  width="100"><br><br>
+    <b>pantalon ancho con monitos</b><br>
+    Talla: XS  <br><br>
+    Precio: Q350.00 <br><br>
+    <button onclick="agregarCarrito('pamtalon2', 350)">
+        Agregar al carrito
+        </button>
+</center>
+</td>
+<td bgcolor="white">
+    <center>
+    <img src="img/pantalon3.jpg" width="100"><br><br>
+    <b>pantalon </b><br>
+    Talla: S  <br><br>
+        Precio: Q350.00 <br><br>
+    <button onclick="agregarCarrito('pantalon3', 350)">
+        Agregar al carrito
+        </button>
+</center>
+</td>
+<td bgcolor="white">
+    <center>
+    <img src="img/pantalon4.jpg" width="100" ><br><br>
+    <b>pantalon elegante</b><br>
+    Talla: S  <br><br>
+    Precio: Q350.00 <br><br>
+    <button onclick="agregarCarrito('pantalon4', 350)">
+        Agregar al carrito
+        </button>
+</center>
+</td>
+
+<td bgcolor="white">
+    <center>
+    <img src="img/pantalon5.jpg" width="100" ><br><br>
+    <b>pantalon</b><br>
+    Talla: XS  <br><br>
+    Precio: Q430.00 <br><br>
+    <button onclick="agregarCarrito('pantalon5', 430)">
+        Agregar al carrito
+        </button>
+</center>
+</td>
+<td bgcolor="white">
+    <center>
+    <img src="img/pantalon6.jpg" width="100" ><br><br>
+    <b>pantalon</b><br>
+    Talla: XS  <br><br>
+    Precio: Q340.00 <br><br>
+    <button onclick="agregarCarrito('pantalon6', 340)">
+        Agregar al carrito
+        </button>
+</center>
+</td>
+</tr>
+
+    </table>
+    <footer class="footer">
+        <p>© 2026 BOUTIQUE KV |  Vasquez Kimberly</p>
+        <P>instagram: Boutiquekv.GT</P>
+        <P>telefonos: 5678-4398 o 5642-1498</P>
+      </footer>
+      
+      </body>
+      </html>
+</center>
+</body>
+</html>
